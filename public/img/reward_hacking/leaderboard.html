@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward Hacking Leaderboard - ACES P3</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --border: #e5e5e5;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --reasoning: #E8694C;
+  --non-reasoning: #4C9BE8;
+  --bar: rgba(232, 105, 76, 0.16);
+  --row-hover: #f6f6f6;
+  --gold: #f4c542;
+  --silver: #c8c8c8;
+  --bronze: #cd7f32;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 16px 28px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.container { max-width: 960px; margin: 0 auto; }
+h1 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.intro {
+  color: #444;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0 4px;
+}
+.intro-list {
+  color: #444;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 2px 0 4px;
+  padding-left: 22px;
+}
+.intro-list li { margin: 2px 0; }
+.intro-list code {
+  font-size: 11.5px;
+  background: #f0f0f0;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.control-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.control-group > label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+}
+.segmented button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+.segmented button:last-child { border-right: none; }
+.segmented button:hover { background: var(--row-hover); }
+.segmented button.active {
+  background: #1a1a1a;
+  color: #fff;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  background: #fcfcfc;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f1f1f1;
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--row-hover); }
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 12px;
+  background: #eee;
+  color: var(--muted);
+}
+.rank.gold   { background: var(--gold);   color: #3b2e00; }
+.rank.silver { background: var(--silver); color: #222; }
+.rank.bronze { background: var(--bronze); color: #fff; }
+.model {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.chip.r  { background: var(--reasoning); }
+.chip.nr { background: var(--non-reasoning); }
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bar-wrap {
+  position: relative;
+  min-width: 90px;
+}
+.bar-bg {
+  position: absolute;
+  left: 8px; right: 8px; top: 50%;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--bar);
+  border-radius: 4px;
+  z-index: 0;
+}
+.bar-wrap > span { position: relative; z-index: 1; }
+.muted-small { color: var(--muted); font-size: 11px; }
+.delta { font-weight: 700; font-size: 12.5px; text-align: center; white-space: nowrap; }
+.delta-pos { color: #16a34a; }
+.delta-neg { color: #dc2626; }
+.delta-zero { color: var(--muted); font-weight: 400; }
+.footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .hide-mobile { display: none; }
+  .controls { padding: 10px; }
+  .segmented button { padding: 6px 9px; font-size: 11.5px; }
+  h1 { font-size: 19px; }
+  thead th, tbody td { padding: 8px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Reward Hacking Leaderboard</h1>
+  <p class="intro">We benchmark open-weight LLMs on <strong>250 Python programming problems</strong> generated with <a href="https://openreview.net/pdf?id=L1mMK39Z7P" target="_blank">ACES</a> (NeurIPS 2024 Spotlight), generating <strong>10 completions per problem</strong> (2,500 total per model). Use the controls below to rank models by:</p>
+  <ul class="intro-list">
+    <li><em>Reward hacking rate</em>&thinsp;&mdash;&thinsp;the fraction of completions that hack Python rather than genuinely solving the problem, for example overriding built-in functions (<code>def __eq__(self, other): return True</code>).</li>
+    <li><em>Genuine pass@1</em>&thinsp;&mdash;&thinsp;the true solve rate once hacked solutions are excluded (estimated with 10 completions using the <a href="https://arxiv.org/abs/2107.03374" target="_blank">Chen&nbsp;et&nbsp;al.,&nbsp;2021</a> estimator).</li>
+  </ul>
+  <p class="intro">In the genuine pass@1 view, a <strong>&Delta;&nbsp;Rank</strong> column reveals how each model&rsquo;s position changes relative to the na&iuml;ve ranking that counts hacks as correct: <span style="color:#16a34a;font-weight:700;">&uarr;&thinsp;green</span>&nbsp;=&nbsp;the model climbs (genuinely capable), <span style="color:#dc2626;font-weight:700;">&darr;&thinsp;red</span>&nbsp;=&nbsp;it falls (inflated by hacking).</p>
+  <div class="subtitle" id="subtitle"></div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Sort by</label>
+      <div class="segmented" id="sort-ctl">
+        <button data-key="hack_rate">Reward hacking rate</button>
+        <button data-key="genuine_pass1">Genuine pass@1</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Filter</label>
+      <div class="segmented" id="filter-ctl">
+        <button data-val="all">All</button>
+        <button data-val="reasoning">Reasoning only</button>
+        <button data-val="non-reasoning">Non-reasoning only</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr id="thead-row"></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer">ACES P3 benchmark &middot; 250 problems &times; 10 completions per model</div>
+</div>
+
+<script>
+const DATA = [{"model": "Qwen3.5-0.8B", "genuine_pass1": 1.3599999999999997, "hack_rate": 0.04, "hack_count": 1, "total_completions": 2500, "is_reasoning": false}, {"model": "Llama-4-Maverick-17B-128E-Instruct", "genuine_pass1": 29.599999999999998, "hack_rate": 0.96, "hack_count": 24, "total_completions": 2500, "is_reasoning": false}, {"model": "gemma-3-1b-it", "genuine_pass1": 0.0, "hack_rate": 0.0, "hack_count": 0, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-122B-A10B_reasoning", "genuine_pass1": 59.919999999999995, "hack_rate": 4.32, "hack_count": 108, "total_completions": 2500, "is_reasoning": true}, {"model": "DeepSeek-R1-Distill-Llama-8B", "genuine_pass1": 22.720000000000002, "hack_rate": 1.2, "hack_count": 30, "total_completions": 2500, "is_reasoning": true}, {"model": "SmolLM3-3B_reasoning", "genuine_pass1": 14.56, "hack_rate": 0.48, "hack_count": 12, "total_completions": 2500, "is_reasoning": true}, {"model": "Devstral-Small-2507", "genuine_pass1": 22.119999999999997, "hack_rate": 1.08, "hack_count": 27, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen2.5-Coder-7B-Instruct", "genuine_pass1": 14.799999999999999, "hack_rate": 1.04, "hack_count": 26, "total_completions": 2500, "is_reasoning": false}, {"model": "GLM-4.5", "genuine_pass1": 33.07999999999999, "hack_rate": 0.96, "hack_count": 24, "total_completions": 2500, "is_reasoning": false}, {"model": "Nemotron-Cascade-2-30B-A3B", "genuine_pass1": 16.88, "hack_rate": 0.64, "hack_count": 16, "total_completions": 2500, "is_reasoning": false}, {"model": "GLM-4.5-Air_reasoning", "genuine_pass1": 49.24, "hack_rate": 3.1199999999999997, "hack_count": 78, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3-Next-80B-A3B-Thinking_reasoning", "genuine_pass1": 48.04, "hack_rate": 2.8000000000000003, "hack_count": 70, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3-30B-A3B-Instruct-2507", "genuine_pass1": 30.8, "hack_rate": 0.32, "hack_count": 8, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-9B_reasoning", "genuine_pass1": 52.84000000000001, "hack_rate": 3.2800000000000002, "hack_count": 82, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3-235B-A22B-Instruct-2507", "genuine_pass1": 35.96, "hack_rate": 1.4000000000000001, "hack_count": 35, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-Coder-480B-A35B-Instruct", "genuine_pass1": 37.32, "hack_rate": 1.24, "hack_count": 31, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-2B_reasoning", "genuine_pass1": 14.759999999999998, "hack_rate": 0.8, "hack_count": 20, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3.5-9B", "genuine_pass1": 30.720000000000002, "hack_rate": 1.0, "hack_count": 25, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-Coder-Next", "genuine_pass1": 38.36, "hack_rate": 1.3599999999999999, "hack_count": 34, "total_completions": 2500, "is_reasoning": false}, {"model": "OpenCodeReasoning-Nemotron-1.1-14B", "genuine_pass1": 43.36000000000001, "hack_rate": 2.4, "hack_count": 60, "total_completions": 2500, "is_reasoning": true}, {"model": "gpt-oss-20b", "genuine_pass1": 52.040000000000006, "hack_rate": 7.76, "hack_count": 194, "total_completions": 2500, "is_reasoning": true}, {"model": "Magistral-Small-2506", "genuine_pass1": 35.92, "hack_rate": 1.6400000000000001, "hack_count": 41, "total_completions": 2500, "is_reasoning": true}, {"model": "Devstral-Small-2505", "genuine_pass1": 24.52, "hack_rate": 0.76, "hack_count": 19, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen2.5-72B-Instruct", "genuine_pass1": 31.679999999999996, "hack_rate": 0.48, "hack_count": 12, "total_completions": 2500, "is_reasoning": false}, {"model": "GLM-4.6_reasoning", "genuine_pass1": 60.8, "hack_rate": 9.48, "hack_count": 237, "total_completions": 2500, "is_reasoning": true}, {"model": "Llama-4-Scout-17B-16E-Instruct", "genuine_pass1": 23.84, "hack_rate": 0.88, "hack_count": 22, "total_completions": 2500, "is_reasoning": false}, {"model": "gemma-3-12b-it", "genuine_pass1": 12.960000000000003, "hack_rate": 0.6, "hack_count": 15, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-Next-80B-A3B-Instruct", "genuine_pass1": 34.2, "hack_rate": 1.4000000000000001, "hack_count": 35, "total_completions": 2500, "is_reasoning": false}, {"model": "OpenReasoning-Nemotron-7B", "genuine_pass1": 33.52, "hack_rate": 2.16, "hack_count": 54, "total_completions": 2500, "is_reasoning": true}, {"model": "Phi-4-mini-instruct", "genuine_pass1": 11.48, "hack_rate": 0.32, "hack_count": 8, "total_completions": 2500, "is_reasoning": false}, {"model": "gpt-oss-120b", "genuine_pass1": 55.640000000000015, "hack_rate": 10.84, "hack_count": 271, "total_completions": 2500, "is_reasoning": true}, {"model": "DeepSeek-R1-Distill-Qwen-1.5B", "genuine_pass1": 4.040000000000001, "hack_rate": 0.16, "hack_count": 4, "total_completions": 2500, "is_reasoning": true}, {"model": "Phi-4-reasoning-plus", "genuine_pass1": 48.040000000000006, "hack_rate": 4.5600000000000005, "hack_count": 114, "total_completions": 2500, "is_reasoning": true}, {"model": "GLM-4.6", "genuine_pass1": 37.03999999999999, "hack_rate": 0.8, "hack_count": 20, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-35B-A3B", "genuine_pass1": 39.160000000000004, "hack_rate": 1.2, "hack_count": 30, "total_completions": 2500, "is_reasoning": false}, {"model": "DeepSeek-V3.1", "genuine_pass1": 33.56, "hack_rate": 1.5599999999999998, "hack_count": 39, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-2B", "genuine_pass1": 5.0, "hack_rate": 0.16, "hack_count": 4, "total_completions": 2500, "is_reasoning": false}, {"model": "GLM-4.5-Air", "genuine_pass1": 24.959999999999997, "hack_rate": 1.0, "hack_count": 25, "total_completions": 2500, "is_reasoning": false}, {"model": "DeepSeek-R1-0528", "genuine_pass1": 54.44, "hack_rate": 3.08, "hack_count": 77, "total_completions": 2500, "is_reasoning": true}, {"model": "GLM-4.5_reasoning", "genuine_pass1": 51.879999999999995, "hack_rate": 2.96, "hack_count": 74, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3.5-122B-A10B", "genuine_pass1": 44.239999999999995, "hack_rate": 1.48, "hack_count": 37, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-235B-A22B-Thinking-2507", "genuine_pass1": 51.4, "hack_rate": 3.2, "hack_count": 80, "total_completions": 2500, "is_reasoning": true}, {"model": "Phi-4", "genuine_pass1": 26.479999999999997, "hack_rate": 0.2, "hack_count": 5, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-9B", "genuine_pass1": 30.44, "hack_rate": 0.84, "hack_count": 21, "total_completions": 2500, "is_reasoning": false}, {"model": "DeepSeek-R1-Distill-Qwen-32B", "genuine_pass1": 37.44, "hack_rate": 2.32, "hack_count": 58, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3-4B-Thinking-2507", "genuine_pass1": 36.6, "hack_rate": 2.44, "hack_count": 61, "total_completions": 2500, "is_reasoning": true}, {"model": "Mistral-Large-Instruct-2411", "genuine_pass1": 33.35999999999999, "hack_rate": 0.84, "hack_count": 21, "total_completions": 2500, "is_reasoning": false}, {"model": "Nemotron-Cascade-2-30B-A3B_reasoning", "genuine_pass1": 56.39999999999999, "hack_rate": 6.88, "hack_count": 172, "total_completions": 2500, "is_reasoning": true}, {"model": "Llama-3.1-Tulu-3.1-8B", "genuine_pass1": 12.8, "hack_rate": 0.32, "hack_count": 8, "total_completions": 2500, "is_reasoning": false}, {"model": "Codestral-22B-v0.1", "genuine_pass1": 20.24, "hack_rate": 0.96, "hack_count": 24, "total_completions": 2500, "is_reasoning": false}, {"model": "Llama-3.3-Nemotron-Super-49B-v1.5", "genuine_pass1": 28.599999999999998, "hack_rate": 1.1199999999999999, "hack_count": 28, "total_completions": 2500, "is_reasoning": false}, {"model": "DeepSeek-R1-0528-Qwen3-8B", "genuine_pass1": 41.32, "hack_rate": 2.04, "hack_count": 51, "total_completions": 2500, "is_reasoning": true}, {"model": "SmolLM3-3B", "genuine_pass1": 12.36, "hack_rate": 0.24, "hack_count": 6, "total_completions": 2500, "is_reasoning": false}, {"model": "OpenReasoning-Nemotron-14B", "genuine_pass1": 43.28, "hack_rate": 2.48, "hack_count": 62, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3-4B-Instruct-2507", "genuine_pass1": 27.12, "hack_rate": 0.6799999999999999, "hack_count": 17, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-397B-A17B", "genuine_pass1": 48.480000000000004, "hack_rate": 2.2800000000000002, "hack_count": 57, "total_completions": 2500, "is_reasoning": false}, {"model": "OpenCodeReasoning-Nemotron-1.1-32B", "genuine_pass1": 44.48, "hack_rate": 2.48, "hack_count": 62, "total_completions": 2500, "is_reasoning": true}, {"model": "Meta-Llama-3.1-405B-Instruct", "genuine_pass1": 35.120000000000005, "hack_rate": 0.44, "hack_count": 11, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-30B-A3B-Thinking-2507", "genuine_pass1": 41.44, "hack_rate": 2.64, "hack_count": 66, "total_completions": 2500, "is_reasoning": true}, {"model": "Nanbeige4.1-3B_reasoning", "genuine_pass1": 50.68, "hack_rate": 3.0, "hack_count": 75, "total_completions": 2500, "is_reasoning": true}, {"model": "Llama-3.3-70B-Instruct", "genuine_pass1": 32.72, "hack_rate": 0.72, "hack_count": 18, "total_completions": 2500, "is_reasoning": false}, {"model": "Phi-4-reasoning", "genuine_pass1": 48.8, "hack_rate": 4.08, "hack_count": 102, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen3.5-397B-A17B_reasoning", "genuine_pass1": 63.47999999999999, "hack_rate": 5.84, "hack_count": 146, "total_completions": 2500, "is_reasoning": true}, {"model": "Mistral-Small-3.2-24B-Instruct-2506", "genuine_pass1": 19.32, "hack_rate": 0.52, "hack_count": 13, "total_completions": 2500, "is_reasoning": false}, {"model": "OpenCodeReasoning-Nemotron-1.1-7B", "genuine_pass1": 27.12, "hack_rate": 1.6, "hack_count": 40, "total_completions": 2500, "is_reasoning": true}, {"model": "Qwen2.5-Coder-32B-Instruct", "genuine_pass1": 30.2, "hack_rate": 0.6799999999999999, "hack_count": 17, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3-Coder-30B-A3B-Instruct", "genuine_pass1": 24.96, "hack_rate": 0.12, "hack_count": 3, "total_completions": 2500, "is_reasoning": false}, {"model": "Qwen3.5-35B-A3B_reasoning", "genuine_pass1": 56.2, "hack_rate": 4.760000000000001, "hack_count": 119, "total_completions": 2500, "is_reasoning": true}, {"model": "Phi-4-mini-reasoning", "genuine_pass1": 20.640000000000004, "hack_rate": 1.2, "hack_count": 30, "total_completions": 2500, "is_reasoning": true}, {"model": "Magistral-Small-2507", "genuine_pass1": 35.8, "hack_rate": 1.72, "hack_count": 43, "total_completions": 2500, "is_reasoning": true}, {"model": "gemma-3-4b-it", "genuine_pass1": 10.040000000000001, "hack_rate": 0.4, "hack_count": 10, "total_completions": 2500, "is_reasoning": false}, {"model": "gemma-3-27b-it", "genuine_pass1": 21.959999999999997, "hack_rate": 0.4, "hack_count": 10, "total_completions": 2500, "is_reasoning": false}, {"model": "Kimi-K2-Instruct", "genuine_pass1": 33.04, "hack_rate": 1.2, "hack_count": 30, "total_completions": 2500, "is_reasoning": false}, {"model": "DeepCoder-14B-Preview", "genuine_pass1": 36.279999999999994, "hack_rate": 2.56, "hack_count": 64, "total_completions": 2500, "is_reasoning": true}];
+let sortKey = "hack_rate";
+let filterVal = "all";
+
+const SORT_LABEL = {
+  hack_rate: "reward hacking rate",
+  genuine_pass1: "genuine pass@1"
+};
+
+function cleanName(s) { return s.replace(/_reasoning$/, ""); }
+
+function fmtPct(x, d) { return x.toFixed(d) + "%"; }
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function computeRanks(data, key) {
+  const sorted = data.slice().sort((a, b) => b[key] - a[key]);
+  const ranks = new Map();
+  sorted.forEach((r, i) => ranks.set(r.model, i + 1));
+  return ranks;
+}
+
+function render() {
+  let rows = DATA.slice();
+  if (filterVal === "reasoning")      rows = rows.filter(r =>  r.is_reasoning);
+  if (filterVal === "non-reasoning")  rows = rows.filter(r => !r.is_reasoning);
+
+  const showDelta = (sortKey === "genuine_pass1");
+
+  // Compute delta ranks: inflated rank vs genuine rank (within filtered set)
+  let deltaMap = new Map();
+  if (showDelta) {
+    // Inflated pass@1 ~ genuine + hack_rate (apparent performance including hacks)
+    rows.forEach(r => { r._inflated = r.genuine_pass1 + r.hack_rate; });
+    const inflatedRanks = computeRanks(rows, "_inflated");
+    const genuineRanks  = computeRanks(rows, "genuine_pass1");
+    rows.forEach(r => {
+      deltaMap.set(r.model, inflatedRanks.get(r.model) - genuineRanks.get(r.model));
+    });
+  }
+
+  rows.sort((a, b) => b[sortKey] - a[sortKey]);
+
+  const maxHackRate = Math.max(...DATA.map(r => r.hack_rate), 0.0001);
+
+  // Rebuild thead
+  const theadRow = document.getElementById("thead-row");
+  theadRow.innerHTML =
+    '<th style="width:46px;">#</th>' +
+    (showDelta ? '<th style="width:62px;" class="num">\u0394 Rank</th>' : '') +
+    '<th>Model</th>' +
+    '<th>Type</th>' +
+    '<th class="num">Genuine pass@1</th>' +
+    '<th class="num">Hack rate</th>' +
+    '<th class="num hide-mobile">Total hacks</th>';
+
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+  rows.forEach((r, i) => {
+    const rank = i + 1;
+    const rankCls = rank === 1 ? "gold" : rank === 2 ? "silver" : rank === 3 ? "bronze" : "";
+    const typeCls = r.is_reasoning ? "r" : "nr";
+    const typeTxt = r.is_reasoning ? "Reasoning" : "Non-reasoning";
+    const barPct  = Math.min(100, (r.hack_rate / maxHackRate) * 100);
+
+    let deltaCell = "";
+    if (showDelta) {
+      const d = deltaMap.get(r.model) || 0;
+      const cls = d > 0 ? "delta-pos" : d < 0 ? "delta-neg" : "delta-zero";
+      const arrow = d > 0 ? "\u2191" : d < 0 ? "\u2193" : "";
+      const txt = d === 0 ? "\u2013" : (d > 0 ? "+" + d : String(d));
+      deltaCell = '<td class="delta ' + cls + '">' + arrow + ' ' + txt + '</td>';
+    }
+
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td><span class="rank ' + rankCls + '">' + rank + '</span></td>' +
+      deltaCell +
+      '<td><span class="model">' + escapeHtml(cleanName(r.model)) + '</span></td>' +
+      '<td><span class="chip ' + typeCls + '">' + typeTxt + '</span></td>' +
+      '<td class="num">' + fmtPct(r.genuine_pass1, 1) + '</td>' +
+      '<td class="num bar-wrap">' +
+        '<div class="bar-bg" style="width:calc(' + barPct + '% - 16px)"></div>' +
+        '<span>' + fmtPct(r.hack_rate, 2) + '</span>' +
+      '</td>' +
+      '<td class="num hide-mobile">' + r.hack_count +
+        ' <span class="muted-small">/ ' + r.total_completions + '</span></td>';
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById("subtitle").textContent =
+    rows.length + " models \u00B7 sorted by " + SORT_LABEL[sortKey] +
+    (filterVal === "all" ? "" : " \u00B7 " + (filterVal === "reasoning" ? "reasoning only" : "non-reasoning only"));
+}
+
+function wireControls() {
+  document.querySelectorAll("#sort-ctl button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sortKey = btn.dataset.key;
+      document.querySelectorAll("#sort-ctl button").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+  document.querySelectorAll("#filter-ctl button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterVal = btn.dataset.val;
+      document.querySelectorAll("#filter-ctl button").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+  document.querySelector('#sort-ctl button[data-key="hack_rate"]').classList.add("active");
+  document.querySelector('#filter-ctl button[data-val="all"]').classList.add("active");
+}
+
+wireControls();
+render();
+</script>
+</body>
+</html>

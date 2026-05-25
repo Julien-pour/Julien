@@ -139,7 +139,7 @@ params:
       title: my LinkedIn
       url: "https://www.linkedin.com/in/julien-pourcel-b527ab150/"
   editPost:
-    URL: "https://github.com/adityatelange/hugo-PaperMod/tree/exampleSite/content"
+    URL: "https://github.com/Julien-pour/Julien/tree/master/content"
     Text: "Suggest Changes" # edit text
     appendFilePath: true # to append file path to Edit link
 
