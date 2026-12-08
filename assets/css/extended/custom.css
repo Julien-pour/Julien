@@ -15,3 +15,87 @@ iframe {
 .entry-cover img {
     border: 1px solid var(--border);
 }
+
+/* Highlights cards on the home page */
+.highlights {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.highlight {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 18px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+/* One or more logos per card (e.g. Google DeepMind + Gemma) */
+.highlight-logo {
+    flex: 0 0 108px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.highlight-logo img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Wide, bold wordmarks (ARC Prize) look heavier than square icons */
+.highlight-logo img.logo-wordmark {
+    height: 75%;
+}
+
+/* On phones, put the logos above the text */
+@media (max-width: 600px) {
+    .highlight {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .highlight-logo {
+        flex: none;
+        height: 36px;
+        justify-content: flex-start;
+    }
+}
+
+.highlight-text strong {
+    display: block;
+    color: var(--primary);
+    line-height: 1.4;
+}
+
+.highlight-text span {
+    display: block;
+    margin-top: 2px;
+    color: var(--secondary);
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* Small logos inside news items */
+.home-info img.news-logo {
+    display: inline-block;
+    height: 1.1em;
+    width: auto;
+    margin: 0 4px 0 2px;
+    vertical-align: -0.2em;
+}
+
+/* Logos that need a different version per theme (e.g. ARC Prize) */
+.dark .logo-light,
+body:not(.dark) .logo-dark {
+    display: none !important;
+}

@@ -89,15 +89,26 @@ params:
     Content: >
       👋 Hi, I'm Julien Pourcel, a PhD student at INRIA Bordeaux ([`FLOWERS team`](https://flowers.inria.fr/)) supervised by [`Pierre-Yves Oudeyer`](http://www.pyoudeyer.com/), working on LLM for code.
       In 2026, I joined Google DeepMind (Paris) as a Student Researcher Intern in the Frontier Gemma team, working on LLM reasoning and distillation.
-      My project was selected among the top 3% of DeepMind internship projects to present my results to the Frontier AI Board.
       Previously, I earned my Master's degree from ENS Paris-Saclay, graduating with highest honors.
       I also did internships at UC Berkeley and LEAD-CNRS.
       You can find my CV [`here`](/Julien_Pourcel_CV.pdf).
 
 
       I am passionate about the intersection of AI and programming, particularly in the context of large language models (LLMs) and their applications in Program synthesis and reasoning.
-           
-      <br/> 
+
+
+      <br/>
+
+
+      # Highlights
+
+      <div class="highlights">
+      <div class="highlight"><div class="highlight-logo"><img src="/img/logos/deepmind.svg" alt="Google DeepMind logo"><img src="/img/logos/gemma-lockup.png" alt="Gemma logo"></div><div class="highlight-text"><strong>Student Researcher at Google DeepMind (2026)</strong><span>Top 3% of DeepMind internship projects, selected to present to the GDM Frontier AI Board. Research on LLM reasoning and distillation in the Frontier Gemma team.</span></div></div>
+      <div class="highlight"><div class="highlight-logo"><img class="logo-wordmark logo-light" src="/img/logos/arc-prize.svg" alt="ARC Prize Foundation logo"><img class="logo-wordmark logo-dark" src="/img/logos/arc-prize-dark.svg" alt="ARC Prize Foundation logo"></div><div class="highlight-text"><strong>ARC Prize 2025 Paper Award, 2nd place ($20k)</strong><span>For SOAR, self-improving language models for evolutionary program synthesis.</span></div></div>
+      <div class="highlight"><div class="highlight-logo"><img src="/img/logos/google.svg" alt="Google logo"></div><div class="highlight-text"><strong>Google PhD Fellowship (2025)</strong><span>Machine Learning and ML Foundations.</span></div></div>
+      </div>
+
+      <br/>
 
 
       # Research Interests
@@ -119,9 +130,11 @@ params:
 
       # News
 
-      - **[May 2026]** Started a Student Researcher internship at Google DeepMind (Paris) in the Frontier Gemma team, working on LLM reasoning and distillation.
+      - **[May 2026]** <img class="news-logo" src="/img/logos/deepmind.svg" alt=""><img class="news-logo" src="/img/logos/gemma.svg" alt=""> Started a Student Researcher internship at Google DeepMind (Paris) in the Frontier Gemma team, working on LLM reasoning and distillation.
 
-      - **[November 2025]** Awarded the prestigious 2025 Google PhD Fellowship in Machine Learning and ML Foundations.
+      - **[December 2025]** <img class="news-logo logo-light" src="/img/logos/arc-prize.svg" alt=""><img class="news-logo logo-dark" src="/img/logos/arc-prize-dark.svg" alt=""> [SOAR](/posts/soar/) won 2nd place ($20k) in the [ARC Prize 2025 Paper Awards](https://arcprize.org/blog/arc-prize-2025-results-analysis)!
+
+      - **[November 2025]** <img class="news-logo" src="/img/logos/google.svg" alt=""> Awarded the prestigious 2025 Google PhD Fellowship in Machine Learning and ML Foundations.
 
       - **[May 2025]** SOAR is accepted at ICML 2025!
 
