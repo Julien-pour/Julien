@@ -23,6 +23,9 @@ pagination:
 
 menu:
   main:
+    - name: CV
+      url: Julien_Pourcel_CV.pdf
+      weight: 1
     - name: Archive
       url: archives
       weight: 5
@@ -85,8 +88,11 @@ params:
     Title: "About me"
     Content: >
       👋 Hi, I'm Julien Pourcel, a PhD student at INRIA Bordeaux ([`FLOWERS team`](https://flowers.inria.fr/)) supervised by [`Pierre-Yves Oudeyer`](http://www.pyoudeyer.com/), working on LLM for code.
+      In 2026, I joined Google DeepMind (Paris) as a Student Researcher Intern in the Frontier Gemma team, working on LLM reasoning and distillation.
+      My project was selected among the top 3% of DeepMind internship projects to present my results to the Frontier AI Board.
       Previously, I earned my Master's degree from ENS Paris-Saclay, graduating with highest honors.
       I also did internships at UC Berkeley and LEAD-CNRS.
+      You can find my CV [`here`](/Julien_Pourcel_CV.pdf).
 
 
       I am passionate about the intersection of AI and programming, particularly in the context of large language models (LLMs) and their applications in Program synthesis and reasoning.
@@ -112,7 +118,9 @@ params:
 
 
       # News
-      
+
+      - **[May 2026]** Started a Student Researcher internship at Google DeepMind (Paris) in the Frontier Gemma team, working on LLM reasoning and distillation.
+
       - **[November 2025]** Awarded the prestigious 2025 Google PhD Fellowship in Machine Learning and ML Foundations.
 
       - **[May 2025]** SOAR is accepted at ICML 2025!
@@ -138,6 +146,9 @@ params:
     - name: linkedin
       title: my LinkedIn
       url: "https://www.linkedin.com/in/julien-pourcel-b527ab150/"
+    - name: cv
+      title: my CV
+      url: "/Julien_Pourcel_CV.pdf"
   editPost:
     URL: "https://github.com/Julien-pour/Julien/tree/master/content"
     Text: "Suggest Changes" # edit text
